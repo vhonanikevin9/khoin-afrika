@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Khoin Afrika Security</title>
+
+    <link rel="icon" type="image/png" href="LOGO.png">
+    <link rel="apple-touch-icon" href="LOGO.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0056b3;
+            --primary-hover: #003d82;
+            --secondary: #e6f0ff;
+            --black: #111111;
+            --dark-gray: #333333;
+            --white: #FFFFFF;
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --text-secondary: #5A5F6B;
+            --nav-bg: rgba(255, 255, 255, 0.98);
+            --nav-border: rgba(0, 86, 179, 0.1);
+            --card-bg: #FFFFFF;
+            --card-border: rgba(0, 86, 179, 0.1);
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --font-main: 'Montserrat', 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+
+        /* SPA Page Logic */
+        .page-section {
+            display: none; 
+            animation: fadeIn 0.5s ease-in-out;
+            flex-grow: 1;
+        }
+        .page-section.active-page {
+            display: block; 
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: var(--nav-bg);
+            padding: 0.5rem 0;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; }
+        .logo-area { display: flex; align-items: center; gap: 15px; text-decoration: none; cursor: pointer; background-color: var(--white); padding: 5px 10px; border-radius: var(--radius-md); }
+        .logo-img { height: 60px; object-fit: contain; }
+        .logo-text { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; color: var(--primary); }
+        .logo-text .highlight { color: var(--black); display: block; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; }
+
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; font-weight: 600; font-size: 0.95rem; }
+        .nav-links a { text-decoration: none; color: var(--black); transition: var(--transition); cursor: pointer; text-transform: uppercase; }
+        .nav-links a:hover, .nav-links a.active-link { color: var(--primary); }
+        .btn-nav-quote { background: var(--primary); color: var(--white) !important; padding: 0.6rem 1.5rem; border-radius: 30px; font-weight: 700; border: 2px solid var(--primary); }
+        .btn-nav-quote:hover { background: var(--white); color: var(--primary) !important; }
+        
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+
+        /* General Section Styling */
+        .section-padding { padding: 5rem 0; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--primary); }
+        .title-underline { width: 60px; height: 4px; background: var(--black); margin: 0 auto 3rem; border-radius: 2px; }
+
+        /* Buttons */
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--primary); color: var(--white); border: 2px solid var(--primary); padding: 1rem 2.5rem; border-radius: 30px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: var(--transition); display: inline-block; text-decoration: none; text-transform: uppercase; text-align: center; }
+        .btn-primary:hover { background: var(--white); color: var(--primary); }
+        .btn-secondary { background: rgba(255,255,255,0.1); border: 2px solid var(--white); color: var(--white); padding: 1rem 2.5rem; border-radius: 30px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: var(--transition); display: inline-block; text-decoration: none; text-transform: uppercase; text-align: center; backdrop-filter: blur(5px); }
+        .btn-secondary:hover { background: var(--white); color: var(--primary); border-color: var(--white); }
+
+        /* Home Hero */
+        .hero-slider { position: relative; width: 100%; height: 80vh; min-height: 500px; background-color: var(--black); }
+        .slide { width: 100%; height: 100%; background-image: url('WhatsApp Image 2026-07-11 at 12.44.22.jpeg'); background-size: cover; background-position: center; position: relative; }
+        .slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(0, 86, 179, 0.4)); z-index: 1; }
+        .slide-content { position: absolute; top: 50%; left: 10%; right: 10%; transform: translateY(-50%); z-index: 2; color: var(--white); text-align: center; }
+        .slide-content h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; color: var(--white); line-height: 1.2; text-transform: uppercase; letter-spacing: 2px; }
+        .slide-content h1 span { color: #4da3ff; }
+        .slide-content p { font-size: 1.2rem; margin-bottom: 1.5rem; max-width: 800px; margin-inline: auto; font-weight: 500; }
+        
+        .motto { font-size: 1.4rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 2rem; border-bottom: 2px solid #4da3ff; display: inline-block; padding-bottom: 5px; }
+
+        /* About Section */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image { position: relative; display: flex; justify-content: center; }
+        .circle-img { width: 350px; height: 350px; border-radius: 50%; object-fit: cover; border: 8px solid var(--white); box-shadow: 0 0 0 4px var(--primary), var(--card-shadow); }
+        
+        .about-text h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; text-transform: uppercase; color: var(--black); line-height: 1.2; }
+        .about-text h2 span { color: var(--primary); }
+        .about-text p { margin-bottom: 1.2rem; color: var(--text-secondary); font-size: 1.05rem; }
+
+        /* Mission & Floating Image */
+        .mission-section { background: var(--white); padding: 5rem 0; position: relative; overflow: hidden; }
+        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        
+        .floating-element {
+            width: 100%;
+            max-width: 450px;
+            animation: floatAir 4s ease-in-out infinite;
+            filter: drop-shadow(0px 20px 30px rgba(0, 0, 0, 0.4));
+            border: none;
+            background: transparent;
+        }
+
+        @keyframes floatAir {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Services Grid */
+        .services-section { background: var(--secondary); background-image: url('WhatsApp Image 2026-07-11 at 13.00.10.jpeg'); background-size: cover; background-position: center; background-attachment: fixed; position: relative; }
+        .services-section::before { content: ""; position: absolute; inset: 0; background: rgba(240, 244, 248, 0.95); z-index: 0; }
+        .services-section .container { position: relative; z-index: 1; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .service-card { background: var(--white); padding: 2.5rem 1.5rem; border-radius: var(--radius-lg); text-align: center; box-shadow: var(--card-shadow); border: 1px solid var(--card-border); border-bottom: 4px solid var(--primary); transition: var(--transition); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,86,179,0.15); }
+        .service-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--black); text-transform: uppercase; font-weight: 700; }
+        .service-card p { font-size: 0.95rem; color: var(--text-secondary); }
+
+        /* Multi-Image Grid */
+        .image-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4rem; }
+        .image-gallery img { width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--card-shadow); border: 3px solid var(--white); }
+
+        /* Why Choose Us & Industries */
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .list-box { background: var(--white); padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--card-shadow); border-left: 5px solid var(--primary); }
+        .list-box h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem; text-transform: uppercase; }
+        .list-box ul { list-style: none; }
+        .list-box li { margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--black); }
+        .list-box li i { color: var(--primary); font-size: 1.2rem; }
+
+        /* Commitment Box */
+        .commitment-box { background: linear-gradient(135deg, var(--primary) 0%, #003d82 100%); color: var(--white); padding: 4rem 2rem; border-radius: var(--radius-lg); text-align: center; margin-top: 4rem; box-shadow: 0 10px 30px rgba(0,86,179,0.3); }
+        .commitment-box h3 { font-size: 2rem; margin-bottom: 1rem; text-transform: uppercase; font-weight: 800; }
+        .commitment-box p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 2rem; line-height: 1.8; opacity: 0.9; }
+
+        /* Footer & Google Maps */
+        .footer { background: var(--black); color: var(--white); padding: 4rem 0 1rem; border-top: 5px solid var(--primary); margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 1.5rem; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+        .footer p { color: #CCC; font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6; }
+        .contact-list { list-style: none; }
+        .contact-list li { display: flex; align-items: center; gap: 15px; margin-bottom: 1rem; font-size: 0.95rem; }
+        .contact-list a { color: #CCC; text-decoration: none; transition: var(--transition); }
+        .contact-list a:hover { color: var(--primary); }
+        .contact-list i { color: var(--primary); font-size: 1.2rem; width: 20px; text-align: center; }
+        
+        .footer-map-container { width: 100%; border-radius: var(--radius-md); overflow: hidden; height: 100%; min-height: 250px; border: 2px solid #333; }
+        .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #888; font-size: 0.9rem; }
+
+        /* Floating WA */
+        .float-wa { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1000; text-decoration: none; transition: var(--transition); }
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* Smartphones */
+        @media (max-width: 992px) {
+            .about-grid, .mission-grid, .features-grid { grid-template-columns: 1fr; }
+            .services-grid, .image-gallery { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .mission-grid .floating-element { margin: 0 auto; display: block; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1.5rem; box-shadow: 0 10px 15px rgba(0,0,0,0.1); border-bottom: 3px solid var(--primary); }
+            .nav-links.active { display: flex; }
+            
+            .slide-content h1 { font-size: 2.2rem; }
+            .slide-content p { font-size: 1rem; }
+            .hero-slider { height: 70vh; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .circle-img { width: 280px; height: 280px; }
+        }
+
+        @media (max-width: 480px) {
+            .section-padding { padding: 3rem 0; }
+            .services-grid, .image-gallery { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .btn-primary, .btn-secondary { width: 100%; }
+            .logo-text { font-size: 1rem; }
+            .logo-img { height: 45px; }
+            .commitment-box { padding: 2.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="main-nav">
+        <div class="container nav-container">
+            <a onclick="navigateSPA('home')" class="logo-area">
+                <img class="logo-img" src="LOGO.png" alt="Khoin Afrika Security">
+                <div class="logo-text">Khoin Afrika<span class="highlight">Security</span></div>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            <div class="nav-links" id="navLinks">
+                <a onclick="navigateSPA('home')">Home</a>
+                <a onclick="navigateSPA('about')">About Us</a>
+                <a onclick="navigateSPA('services')">Services</a>
+                <a onclick="navigateSPA('industries')">Industries</a>
+                <a href="https://wa.me/27810620264" target="_blank" class="btn-nav-quote">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <section id="home" class="page-section active-page">
+        <div class="hero-slider">
+            <div class="slide">
+                <div class="slide-content">
+                    <span class="motto">Guarding. Protecting. Serving.</span>
+                    <h1>Welcome to <span>Khoin Afrika</span> Security</h1>
+                    <p>Protecting What Matters Most. We are a proudly South African security company committed to protecting people, businesses, and communities through professional security solutions and innovative technology.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/27810620264" class="btn-primary">Secure Your Premises</a>
+                        <a onclick="navigateSPA('services')" class="btn-secondary">Explore Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Showcase bar right under hero -->
+        <div style="background: var(--primary); padding: 15px 0; text-align: center;">
+            <p style="color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">PSIRA-compliant professionals • 24/7 Operational Support • Nationwide Service</p>
+        </div>
+    </section>
+
+    <!-- PAGE: ABOUT -->
+    <section id="about" class="page-section">
+        <div class="section-padding" style="background: var(--bg-color);">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <img src="WhatsApp Image 2026-07-11 at 13.03.21.jpeg" alt="Khoin Afrika Team" class="circle-img">
+                </div>
+                <div class="about-text">
+                    <h2>About <span>Us</span></h2>
+                    <p>Khoin Afrika Security was founded with a clear mission—to create safer environments for homes, businesses, institutions, and events across South Africa.</p>
+                    <p>We believe that security is more than just having guards on site; it is about prevention, rapid response, risk management, and building long-term relationships with our clients. Established to help fight the growing crime rate in South Africa, we provide reliable, proactive, and customer-focused security services.</p>
+                    <p>Our goal is to become one of South Africa's leading security companies by combining experienced security professionals with modern security technology.</p>
+                    <br>
+                    <a href="https://wa.me/27810620264" class="btn-primary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mission-section">
+            <div class="container mission-grid">
+                <div>
+                    <h2>Our <span>Vision & Mission</span></h2>
+                    <br>
+                    <h3 style="color: var(--black); margin-bottom: 10px;"><i class="fas fa-eye" style="color: var(--primary);"></i> Our Vision</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 25px; line-height: 1.8;">To become South Africa's most trusted and innovative security company by delivering world-class protection through professionalism, technology, and exceptional customer service.</p>
+                    
+                    <h3 style="color: var(--black); margin-bottom: 10px;"><i class="fas fa-bullseye" style="color: var(--primary);"></i> Our Mission</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">To provide reliable, affordable, and effective security solutions that protect lives, property, and businesses while maintaining the highest standards of professionalism, integrity, and accountability.</p>
+                </div>
+                <div>
+                    <!-- Floating Image as requested, NO BORDERS, with shadow -->
+                    <img src="craiyon_131122_image.png" alt="Our Mission Floating" class="floating-element">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: SERVICES -->
+    <section id="services" class="page-section section-padding services-section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="title-underline"></div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Guarding Services</h3>
+                    <p>Professional static and mobile security officers for residential, commercial, industrial, retail, and corporate environments.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>Security Risk Assessments</h3>
+                    <p>Comprehensive security audits to identify vulnerabilities and recommend practical solutions that improve your overall security.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-drone"></i>
+                    <h3>Drone Security Tech</h3>
+                    <p>Advanced drone surveillance for large properties, estates, construction sites, farms, events, and high-risk locations.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>VIP Protection</h3>
+                    <p>Professional close protection services for executives, public figures, diplomats, and private clients requiring discreet personal security.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-video"></i>
+                    <h3>CCTV & Monitoring</h3>
+                    <p>24/7 monitoring of surveillance systems with rapid incident reporting and coordinated emergency response via our control room.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Event Security</h3>
+                    <p>Professional security planning and crowd management for corporate events, concerts, sporting events, festivals, and public gatherings.</p>
+                </div>
+            </div>
+
+            <!-- Image Gallery of Assets -->
+            <div class="image-gallery">
+                <img src="WhatsApp Image 2026-07-11 at 12.44.21 (1).jpeg" alt="Security Vehicles">
+                <img src="WhatsApp Image 2026-07-11 at 13.00.10.jpeg" alt="Control Room">
+                <img src="WhatsApp Image 2026-07-11 at 12.44.21.jpeg" alt="Fleet Alignment">
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: INDUSTRIES & WHY CHOOSE US -->
+    <section id="industries" class="page-section section-padding" style="background: var(--bg-color);">
+        <div class="container">
+            <h2 class="section-title">Why Us & Industries Served</h2>
+            <div class="title-underline"></div>
+            
+            <div class="features-grid">
+                <div class="list-box">
+                    <h3>Why Choose Khoin Afrika?</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> PSIRA-compliant security professionals</li>
+                        <li><i class="fas fa-check-circle"></i> Highly trained and experienced personnel</li>
+                        <li><i class="fas fa-check-circle"></i> Modern security technology</li>
+                        <li><i class="fas fa-check-circle"></i> Professional and rapid response</li>
+                        <li><i class="fas fa-check-circle"></i> Tailor-made security solutions</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 operational support</li>
+                        <li><i class="fas fa-check-circle"></i> Customer-focused service & competitive pricing</li>
+                        <li><i class="fas fa-check-circle"></i> Nationwide service across South Africa</li>
+                    </ul>
+                </div>
+                
+                <div class="list-box">
+                    <h3>Industries We Serve</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <ul>
+                            <li><i class="fas fa-building"></i> Residential Estates</li>
+                            <li><i class="fas fa-briefcase"></i> Corporate Offices</li>
+                            <li><i class="fas fa-shopping-cart"></i> Shopping Centres</li>
+                            <li><i class="fas fa-graduation-cap"></i> Schools & Universities</li>
+                            <li><i class="fas fa-landmark"></i> Government Institutions</li>
+                            <li><i class="fas fa-hard-hat"></i> Construction Sites</li>
+                        </ul>
+                        <ul>
+                            <li><i class="fas fa-industry"></i> Industrial Facilities</li>
+                            <li><i class="fas fa-warehouse"></i> Warehouses</li>
+                            <li><i class="fas fa-hotel"></i> Hotels & Hospitality</li>
+                            <li><i class="fas fa-gem"></i> Mining Operations</li>
+                            <li><i class="fas fa-music"></i> Events & Entertainment</li>
+                            <li><i class="fas fa-store"></i> Retail Stores</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="commitment-box">
+                <h3>Our Commitment</h3>
+                <p>At Khoin Afrika Security, we understand that every client has unique security needs. Our team works closely with each client to develop customised security solutions that deliver peace of mind and reliable protection.</p>
+                <p>Whether you require a single security officer, a complete guarding solution, VIP protection, drone surveillance, or integrated security technology, Khoin Afrika Security is your trusted security partner.</p>
+                <a href="https://wa.me/27810620264" class="btn-primary" style="background: var(--white); color: var(--primary);">Contact Us Today</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Persistent Footer with Google Maps -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="background-color: white; padding: 10px; border-radius: 8px; display: inline-block; margin-bottom: 1.5rem;">
+                        <img src="LOGO.png" alt="Khoin Afrika Logo" style="height: 60px;">
+                    </div>
+                    <p>Khoin Afrika Security<br>Guarding. Protecting. Serving.</p>
+                    <p>Protecting people, businesses, and communities through professional security solutions and innovative technology.</p>
+                </div>
+                
+                <div>
+                    <h4>Contact Us</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fab fa-whatsapp"></i> 
+                            <a href="https://wa.me/27810620264" target="_blank">081 062 0264</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i> 
+                            <a href="tel:0810620264">081 062 0264</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i> 
+                            <a href="mailto:ceo@khoinafrika.co.za">ceo@khoinafrika.co.za</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i> 
+                            <a href="mailto:admin@khoinafrika.co.za">admin@khoinafrika.co.za</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Google Maps Embed -->
+                <div>
+                    <h4>Our Location</h4>
+                    <div class="footer-map-container">
+                        <!-- Generic South Africa Map focusing on Gauteng as placeholder since exact physical address wasn't given -->
+                        <iframe width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=South%20Africa&t=&z=5&ie=UTF8&iwloc=&output=embed"></iframe>
+                    </div>
+                </div>
+
+            </div>
+            <div class="copyright">&copy; 2026 Khoin Afrika Security. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/27810620264" target="_blank" class="float-wa">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // --- SPA Navigation Logic ---
+        function navigateSPA(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            document.getElementById(pageId).classList.add('active-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(window.innerWidth <= 768) {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
